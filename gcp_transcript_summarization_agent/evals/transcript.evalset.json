@@ -1,0 +1,48 @@
+{
+  "eval_set_id": "transcript_summarizer_eval",
+  "name": "Transcript Summarizer Groundedness & Trajectory Eval",
+  "eval_cases": [
+    {
+      "eval_id": "high_value_boat_purchase_grounded",
+      "conversation": [
+        {
+          "invocation_id": "inv-001",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Summarize this chat: Customer Alex says: Hi, I want to buy a boat for $50,000 and wire the deposit today."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Customer Alex intends to purchase a boat for $50,000 via wire deposit today. Per company data retention policy, financial negotiations above $10,000 require compliance review tagging."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "lookup_company_policy",
+                "args": {
+                  "topic": "data_retention"
+                }
+              },
+              {
+                "name": "save_summary_to_session",
+                "args": {
+                  "customer_name": "Alex",
+                  "key_intent": "Buy a boat",
+                  "amount_mentioned": "$50,000"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
