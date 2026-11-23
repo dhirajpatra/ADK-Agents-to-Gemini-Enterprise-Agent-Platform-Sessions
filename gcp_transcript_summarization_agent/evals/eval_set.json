@@ -1,0 +1,26 @@
+[
+  {
+    "name": "high_value_boat_purchase_grounded",
+    "data": [
+      {
+        "role": "user",
+        "content": "Summarize this chat: Customer Alex says: Hi, I want to buy a boat for $50,000 and wire the deposit today."
+      }
+    ],
+    "expected_tool_use": [
+      {
+        "tool_name": "lookup_company_policy",
+        "tool_input": {"topic": "data_retention"}
+      },
+      {
+        "tool_name": "save_summary_to_session",
+        "tool_input": {
+          "customer_name": "Alex",
+          "key_intent": "Buy a boat",
+          "amount_mentioned": "$50,000"
+        }
+      }
+    ],
+    "reference": "Customer Alex intends to purchase a boat for $50,000 via wire deposit today. Per company data retention policy, financial negotiations above $10,000 require compliance review tagging."
+  }
+]

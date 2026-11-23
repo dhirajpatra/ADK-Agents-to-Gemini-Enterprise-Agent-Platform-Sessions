@@ -14,14 +14,37 @@ Gemini Enterprise Agent Platform is the evolution and rebrand of Vertex AI (laun
 ## Repository layout
 
 ```text
-.
-├── gcp_transcript_summarization_agent/
-│   ├── agent.py                 # Agent definition and Gemini configuration
-│   └── query_agent_engine.py    # Calls the deployed agent
-├── agent_engine_utils.py        # Lists or deletes Agent Engine deployments
-├── docs/                        # Setup and deployment screenshots
-├── .env.example                 # Environment variable template
-└── requirements.txt
+ADK-To-Gemini-Agent-Engine/
+├── AGENTS.md                                      # NEW: Repo-level rules for Antigravity & Claude Code
+├── README.md                                      # UPDATED: 3-Session Workshop Guide + Session 1-3 steps
+├── requirements.txt                               # UPDATED: Added drain3, scikit-learn, opentelemetry
+├── .env.example                                   # EXISTING (+ optional DATA_STORE_ID for Session 2)
+├── agent_engine_utils.py                          # EXISTING: Lists or deletes Agent Engine deployments
+├── docs/                                          # EXISTING: Setup & deployment screenshots
+│
+├── gcp_transcript_summarization_agent/            # SESSION 1 (Existing Base Agent — untouched!)
+│   ├── __init__.py
+│   ├── agent.py                                   # Basic transcript_summarization_agent (gemini-2.5-flash)
+│   └── query_agent_engine.py                      # Queries deployed Agent Engine instance
+│
+├── session2_rag_memory_evals/                     # SESSION 2 (Incremental Upgrade: RAG + State + Evals)
+│   ├── __init__.py
+│   ├── agent.py                                   # Grounded summarizer + VertexAiSearchTool + Session State
+│   ├── query_with_memory.py                       # Multi-turn session state & Memory Bank demo
+│   └── evals/
+│       └── eval_set.json                          # Golden dataset for `adk eval` (trajectory + groundedness)
+│
+└── session3_harness_security_a2a/                 # SESSION 3 (Harness + Drain3/TF-IDF + OPA + Loop + A2A)
+    ├── __init__.py
+    ├── agent.py                                   # Graph/Loop agent (Summarizer <-> Critic) + OTel spans
+    ├── tools/
+    │   ├── noise_filter.py                        # Deterministic Drain3 + TF-IDF transcript compressor
+    │   └── opa_guard.py                           # Pre-execution OPA policy check for sensitive actions
+    ├── policies/
+    │   └── transcript_policy.rego                 # Rego policy blocking unapproved PII/external export
+    └── .well-known/
+        └── agent-card.json                        # A2A Protocol v1.0.0 Agent Card for cross-agent discovery
+
 ```
 
 ## Primitives used
