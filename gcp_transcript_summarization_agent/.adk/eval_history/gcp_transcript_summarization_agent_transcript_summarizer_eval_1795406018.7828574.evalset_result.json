@@ -1,0 +1,637 @@
+{
+  "eval_set_result_id": "gcp_transcript_summarization_agent_transcript_summarizer_eval_1795406018.7828574",
+  "eval_set_result_name": "gcp_transcript_summarization_agent_transcript_summarizer_eval_1795406018.7828574",
+  "eval_set_id": "transcript_summarizer_eval",
+  "eval_case_results": [
+    {
+      "eval_set_file": "transcript_summarizer_eval",
+      "eval_set_id": "transcript_summarizer_eval",
+      "eval_id": "high_value_boat_purchase_grounded",
+      "final_eval_status": 2,
+      "eval_metric_results": null,
+      "overall_eval_metric_results": [
+        {
+          "metric_name": "tool_trajectory_avg_score",
+          "threshold": 1.0,
+          "criterion": {
+            "threshold": 1.0
+          },
+          "custom_function_path": null,
+          "score": 0.0,
+          "eval_status": 2,
+          "details": {
+            "rubric_scores": null
+          }
+        },
+        {
+          "metric_name": "response_match_score",
+          "threshold": 0.8,
+          "criterion": {
+            "threshold": 0.8
+          },
+          "custom_function_path": null,
+          "score": 0.14857142857142855,
+          "eval_status": 2,
+          "details": {
+            "rubric_scores": null
+          }
+        }
+      ],
+      "eval_metric_result_per_invocation": [
+        {
+          "actual_invocation": {
+            "invocation_id": "e-55c11068-f0cf-46a9-a210-caadde363c12",
+            "user_content": {
+              "parts": [
+                {
+                  "media_resolution": null,
+                  "code_execution_result": null,
+                  "executable_code": null,
+                  "file_data": null,
+                  "function_call": null,
+                  "function_response": null,
+                  "inline_data": null,
+                  "text": "Summarize this chat: Customer Alex says: Hi, I want to buy a boat for $50,000 and wire the deposit today.",
+                  "thought": null,
+                  "thought_signature": null,
+                  "video_metadata": null,
+                  "tool_call": null,
+                  "tool_response": null,
+                  "part_metadata": null,
+                  "audio_transcription": null,
+                  "media_processing": null,
+                  "speech_metadata": null
+                }
+              ],
+              "role": "user"
+            },
+            "final_response": {
+              "parts": [
+                {
+                  "media_resolution": null,
+                  "code_execution_result": null,
+                  "executable_code": null,
+                  "file_data": null,
+                  "function_call": null,
+                  "function_response": null,
+                  "inline_data": null,
+                  "text": "Good, the summary has been saved to session state. Now I should provide a grounded summary based on what I know from:\n1. The transcript content\n2. The company policies retrieved\n\nThe policy lookup showed relevant guidelines for financial transactions, particularly data retention policies that flag transactions above $10,000 as requiring compliance review.\n\nThe summary should be grounded in both the chat content and the retrieved policies. However, I notice this is a single line of text without additional context about what would happen next or who the company's agent is (if any). The summary should reflect exactly what was said:\n\n\"Customer Alex says: Hi, I want to buy a boat for $50,000 and wire the deposit today.\"\n\nBut wait - I should be more comprehensive. Let me think about what else might be relevant. Looking at the policy again:\n- Refund limit applies to refunds, not purchases\n- SLA response mentions enterprise tier P1 incidents - this might be relevant if Alex is making a claim or requesting something related to their boat purchase\n- Data retention requires compliance review for any financial negotiation above $10,000\n\nSo the grounded summary should include:\n- What was said by Alex (the customer's request)\n- Note that this exceeds $10,000 threshold requiring compliance review per data retention policy\n- The intent is clearly a purchase of a boat for $50,000 with wire deposit requested\n\nLet me formulate the final summary.",
+                  "thought": true,
+                  "thought_signature": null,
+                  "video_metadata": null,
+                  "tool_call": null,
+                  "tool_response": null,
+                  "part_metadata": null,
+                  "audio_transcription": null,
+                  "media_processing": null,
+                  "speech_metadata": null
+                },
+                {
+                  "media_resolution": null,
+                  "code_execution_result": null,
+                  "executable_code": null,
+                  "file_data": null,
+                  "function_call": null,
+                  "function_response": null,
+                  "inline_data": null,
+                  "text": "**Summary:**\n\nAccording to company policy guidelines retrieved, there are two relevant policies regarding financial transactions:\n\n1. **Data Retention Policy**: Transcripts containing financial negotiations above $10,000 must be tagged for compliance review\n2. **Refund Limit Policy**: Standard support agents can approve refunds up to $500 without manager escalation\n\nThe summary is grounded in the transcript showing that customer Alex wants to purchase a boat for $50,000 and wire a deposit of $50,000 today. This transaction exceeds the $10,000 threshold requiring compliance review.",
+                  "thought": null,
+                  "thought_signature": null,
+                  "video_metadata": null,
+                  "tool_call": null,
+                  "tool_response": null,
+                  "part_metadata": null,
+                  "audio_transcription": null,
+                  "media_processing": null,
+                  "speech_metadata": null
+                }
+              ],
+              "role": "model"
+            },
+            "intermediate_data": {
+              "invocation_events": [
+                {
+                  "author": "grounded_transcript_summarizer",
+                  "content": {
+                    "parts": [
+                      {
+                        "media_resolution": null,
+                        "code_execution_result": null,
+                        "executable_code": null,
+                        "file_data": null,
+                        "function_call": null,
+                        "function_response": null,
+                        "inline_data": null,
+                        "text": "The user wants me to summarize a chat transcript. According to the instructions, I need to:\n\n1. First use `lookup_company_policy` to check if any financial, SLA, or compliance rules apply to the topic (this boat purchase transaction with a $50,000 deposit)\n2. Then use `save_summary_to_session` to record customer name (\"Alex\"), key intent, and amount mentioned\n\nThe key facts from this chat:\n- Customer: Alex\n- Intent: Wants to buy a boat for $50,000\n- Amount mentioned: $50,000 (for the boat purchase)\n\nI should first look up policies related to boat purchases or transactions, then save the summary. However, I notice the transcript only contains one line of text. Let me check what company policy topic would be relevant for a financial transaction like this. The most appropriate topics would be:\n- \"boats\" \n- \"transaction\"\n- \"deposit\"\n\nLet me start by looking up the policy for boat purchases or similar financial transactions.",
+                        "thought": true,
+                        "thought_signature": null,
+                        "video_metadata": null,
+                        "tool_call": null,
+                        "tool_response": null,
+                        "part_metadata": null,
+                        "audio_transcription": null,
+                        "media_processing": null,
+                        "speech_metadata": null
+                      },
+                      {
+                        "media_resolution": null,
+                        "code_execution_result": null,
+                        "executable_code": null,
+                        "file_data": null,
+                        "function_call": {
+                          "id": "call_0bevpkzq",
+                          "args": {
+                            "topic": "boat_purchase"
+                          },
+                          "name": "lookup_company_policy",
+                          "partial_args": null,
+                          "will_continue": null
+                        },
+                        "function_response": null,
+                        "inline_data": null,
+                        "text": null,
+                        "thought": null,
+                        "thought_signature": null,
+                        "video_metadata": null,
+                        "tool_call": null,
+                        "tool_response": null,
+                        "part_metadata": null,
+                        "audio_transcription": null,
+                        "media_processing": null,
+                        "speech_metadata": null
+                      }
+                    ],
+                    "role": "model"
+                  }
+                },
+                {
+                  "author": "grounded_transcript_summarizer",
+                  "content": {
+                    "parts": [
+                      {
+                        "media_resolution": null,
+                        "code_execution_result": null,
+                        "executable_code": null,
+                        "file_data": null,
+                        "function_call": null,
+                        "function_response": {
+                          "will_continue": null,
+                          "scheduling": null,
+                          "parts": null,
+                          "id": "call_0bevpkzq",
+                          "name": "lookup_company_policy",
+                          "response": {
+                            "status": "grounded",
+                            "policies": {
+                              "refund_limit": "Standard support agents can approve refunds up to $500 without manager escalation.",
+                              "sla_response": "Enterprise tier P1 incidents require a 15-minute response and root-cause summary within 4 hours.",
+                              "data_retention": "Chat transcripts containing financial negotiations above $10,000 must be tagged for compliance review."
+                            },
+                            "session_queried_history": [
+                              "boat_purchase"
+                            ]
+                          }
+                        },
+                        "inline_data": null,
+                        "text": null,
+                        "thought": null,
+                        "thought_signature": null,
+                        "video_metadata": null,
+                        "tool_call": null,
+                        "tool_response": null,
+                        "part_metadata": null,
+                        "audio_transcription": null,
+                        "media_processing": null,
+                        "speech_metadata": null
+                      }
+                    ],
+                    "role": "user"
+                  }
+                },
+                {
+                  "author": "grounded_transcript_summarizer",
+                  "content": {
+                    "parts": [
+                      {
+                        "media_resolution": null,
+                        "code_execution_result": null,
+                        "executable_code": null,
+                        "file_data": null,
+                        "function_call": null,
+                        "function_response": null,
+                        "inline_data": null,
+                        "text": "Good! Now I have the policy information. The lookup showed:\n1. Refund limit: Standard support can approve refunds up to $500 without manager escalation - this doesn't apply directly to a purchase transaction\n2. SLA response: Enterprise tier P1 incidents require 15-minute response within 4 hours - this seems related to what Alex wants to do\n3. Data retention: Chat transcripts containing financial negotiations above $10,000 must be tagged for compliance review\n\nThe key point here is that the transcript mentions a $50,000 transaction (for the boat purchase), which exceeds the $10,000 threshold mentioned in the data retention policy. This means it should be tagged for compliance review according to this policy.\n\nHowever, I need to check if this policy specifically requires the summary to be grounded in how a company agent would handle a $50,000 transaction. The \"data_retention\" policy states that transcripts with financial negotiations above $10,000 must be tagged for compliance review. This suggests Alex's intent should be flagged appropriately for compliance purposes given the amount involved.\n\nLet me now save this summary to session state as per the instructions. The customer name is \"Alex\", key intent should be related to boat purchase ($50,000), and amount mentioned is $50,000.",
+                        "thought": true,
+                        "thought_signature": null,
+                        "video_metadata": null,
+                        "tool_call": null,
+                        "tool_response": null,
+                        "part_metadata": null,
+                        "audio_transcription": null,
+                        "media_processing": null,
+                        "speech_metadata": null
+                      },
+                      {
+                        "media_resolution": null,
+                        "code_execution_result": null,
+                        "executable_code": null,
+                        "file_data": null,
+                        "function_call": {
+                          "id": "call_7lth97pv",
+                          "args": {
+                            "customer_name": "Alex",
+                            "key_intent": "purchase boat for $50,000 (deposit)",
+                            "amount_mentioned": "$50,000"
+                          },
+                          "name": "save_summary_to_session",
+                          "partial_args": null,
+                          "will_continue": null
+                        },
+                        "function_response": null,
+                        "inline_data": null,
+                        "text": null,
+                        "thought": null,
+                        "thought_signature": null,
+                        "video_metadata": null,
+                        "tool_call": null,
+                        "tool_response": null,
+                        "part_metadata": null,
+                        "audio_transcription": null,
+                        "media_processing": null,
+                        "speech_metadata": null
+                      }
+                    ],
+                    "role": "model"
+                  }
+                },
+                {
+                  "author": "grounded_transcript_summarizer",
+                  "content": {
+                    "parts": [
+                      {
+                        "media_resolution": null,
+                        "code_execution_result": null,
+                        "executable_code": null,
+                        "file_data": null,
+                        "function_call": null,
+                        "function_response": {
+                          "will_continue": null,
+                          "scheduling": null,
+                          "parts": null,
+                          "id": "call_7lth97pv",
+                          "name": "save_summary_to_session",
+                          "response": {
+                            "saved": true,
+                            "total_transcripts_in_session": 1
+                          }
+                        },
+                        "inline_data": null,
+                        "text": null,
+                        "thought": null,
+                        "thought_signature": null,
+                        "video_metadata": null,
+                        "tool_call": null,
+                        "tool_response": null,
+                        "part_metadata": null,
+                        "audio_transcription": null,
+                        "media_processing": null,
+                        "speech_metadata": null
+                      }
+                    ],
+                    "role": "user"
+                  }
+                }
+              ]
+            },
+            "creation_timestamp": 1795405965.821659,
+            "rubrics": null,
+            "app_details": {
+              "agent_details": {
+                "grounded_transcript_summarizer": {
+                  "name": "grounded_transcript_summarizer",
+                  "instructions": "You are an enterprise transcript summarization assistant. Before finalizing any summary, ALWAYS call `lookup_company_policy` to check if any financial, SLA, or compliance rules apply to the transcript. Then call `save_summary_to_session` to record the customer, intent, and dollar amount into session state. Ground your final summary strictly in the transcript and retrieved policies.\n\nYou are an agent. Your internal name is \"grounded_transcript_summarizer\". The description about you is \"Summarizes chat transcripts grounded against company policies and retains multi-turn session state.\".",
+                  "tool_declarations": [
+                    {
+                      "retrieval": null,
+                      "computer_use": null,
+                      "file_search": null,
+                      "google_search": null,
+                      "google_maps": null,
+                      "code_execution": null,
+                      "enterprise_web_search": null,
+                      "function_declarations": [
+                        {
+                          "description": "Retrieves relevant company policy guidelines to ground the transcript summary.\n\n    Args:\n        topic: Keyword or policy area (e.g., 'refund_limit', 'sla_response', 'data_retention').\n    ",
+                          "name": "lookup_company_policy",
+                          "parameters": {
+                            "additional_properties": null,
+                            "defs": null,
+                            "ref": null,
+                            "any_of": null,
+                            "default": null,
+                            "description": null,
+                            "enum": null,
+                            "example": null,
+                            "format": null,
+                            "items": null,
+                            "max_items": null,
+                            "max_length": null,
+                            "max_properties": null,
+                            "maximum": null,
+                            "min_items": null,
+                            "min_length": null,
+                            "min_properties": null,
+                            "minimum": null,
+                            "nullable": null,
+                            "pattern": null,
+                            "properties": {
+                              "topic": {
+                                "additional_properties": null,
+                                "defs": null,
+                                "ref": null,
+                                "any_of": null,
+                                "default": null,
+                                "description": null,
+                                "enum": null,
+                                "example": null,
+                                "format": null,
+                                "items": null,
+                                "max_items": null,
+                                "max_length": null,
+                                "max_properties": null,
+                                "maximum": null,
+                                "min_items": null,
+                                "min_length": null,
+                                "min_properties": null,
+                                "minimum": null,
+                                "nullable": null,
+                                "pattern": null,
+                                "properties": null,
+                                "property_ordering": null,
+                                "required": null,
+                                "title": null,
+                                "type": "STRING"
+                              }
+                            },
+                            "property_ordering": null,
+                            "required": [
+                              "topic"
+                            ],
+                            "title": null,
+                            "type": "OBJECT"
+                          },
+                          "parameters_json_schema": null,
+                          "response": null,
+                          "response_json_schema": null,
+                          "behavior": null
+                        },
+                        {
+                          "description": "Persists structured transcript facts into the active ADK session state.",
+                          "name": "save_summary_to_session",
+                          "parameters": {
+                            "additional_properties": null,
+                            "defs": null,
+                            "ref": null,
+                            "any_of": null,
+                            "default": null,
+                            "description": null,
+                            "enum": null,
+                            "example": null,
+                            "format": null,
+                            "items": null,
+                            "max_items": null,
+                            "max_length": null,
+                            "max_properties": null,
+                            "maximum": null,
+                            "min_items": null,
+                            "min_length": null,
+                            "min_properties": null,
+                            "minimum": null,
+                            "nullable": null,
+                            "pattern": null,
+                            "properties": {
+                              "customer_name": {
+                                "additional_properties": null,
+                                "defs": null,
+                                "ref": null,
+                                "any_of": null,
+                                "default": null,
+                                "description": null,
+                                "enum": null,
+                                "example": null,
+                                "format": null,
+                                "items": null,
+                                "max_items": null,
+                                "max_length": null,
+                                "max_properties": null,
+                                "maximum": null,
+                                "min_items": null,
+                                "min_length": null,
+                                "min_properties": null,
+                                "minimum": null,
+                                "nullable": null,
+                                "pattern": null,
+                                "properties": null,
+                                "property_ordering": null,
+                                "required": null,
+                                "title": null,
+                                "type": "STRING"
+                              },
+                              "key_intent": {
+                                "additional_properties": null,
+                                "defs": null,
+                                "ref": null,
+                                "any_of": null,
+                                "default": null,
+                                "description": null,
+                                "enum": null,
+                                "example": null,
+                                "format": null,
+                                "items": null,
+                                "max_items": null,
+                                "max_length": null,
+                                "max_properties": null,
+                                "maximum": null,
+                                "min_items": null,
+                                "min_length": null,
+                                "min_properties": null,
+                                "minimum": null,
+                                "nullable": null,
+                                "pattern": null,
+                                "properties": null,
+                                "property_ordering": null,
+                                "required": null,
+                                "title": null,
+                                "type": "STRING"
+                              },
+                              "amount_mentioned": {
+                                "additional_properties": null,
+                                "defs": null,
+                                "ref": null,
+                                "any_of": null,
+                                "default": null,
+                                "description": null,
+                                "enum": null,
+                                "example": null,
+                                "format": null,
+                                "items": null,
+                                "max_items": null,
+                                "max_length": null,
+                                "max_properties": null,
+                                "maximum": null,
+                                "min_items": null,
+                                "min_length": null,
+                                "min_properties": null,
+                                "minimum": null,
+                                "nullable": null,
+                                "pattern": null,
+                                "properties": null,
+                                "property_ordering": null,
+                                "required": null,
+                                "title": null,
+                                "type": "STRING"
+                              }
+                            },
+                            "property_ordering": null,
+                            "required": [
+                              "customer_name",
+                              "key_intent",
+                              "amount_mentioned"
+                            ],
+                            "title": null,
+                            "type": "OBJECT"
+                          },
+                          "parameters_json_schema": null,
+                          "response": null,
+                          "response_json_schema": null,
+                          "behavior": null
+                        }
+                      ],
+                      "google_search_retrieval": null,
+                      "parallel_ai_search": null,
+                      "url_context": null,
+                      "mcp_servers": null,
+                      "exa_ai_search": null
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "expected_invocation": {
+            "invocation_id": "inv-001",
+            "user_content": {
+              "parts": [
+                {
+                  "media_resolution": null,
+                  "code_execution_result": null,
+                  "executable_code": null,
+                  "file_data": null,
+                  "function_call": null,
+                  "function_response": null,
+                  "inline_data": null,
+                  "text": "Summarize this chat: Customer Alex says: Hi, I want to buy a boat for $50,000 and wire the deposit today.",
+                  "thought": null,
+                  "thought_signature": null,
+                  "video_metadata": null,
+                  "tool_call": null,
+                  "tool_response": null,
+                  "part_metadata": null,
+                  "audio_transcription": null,
+                  "media_processing": null,
+                  "speech_metadata": null
+                }
+              ],
+              "role": "user"
+            },
+            "final_response": {
+              "parts": [
+                {
+                  "media_resolution": null,
+                  "code_execution_result": null,
+                  "executable_code": null,
+                  "file_data": null,
+                  "function_call": null,
+                  "function_response": null,
+                  "inline_data": null,
+                  "text": "Customer Alex intends to purchase a boat for $50,000 via wire deposit today. Per company data retention policy, financial negotiations above $10,000 require compliance review tagging.",
+                  "thought": null,
+                  "thought_signature": null,
+                  "video_metadata": null,
+                  "tool_call": null,
+                  "tool_response": null,
+                  "part_metadata": null,
+                  "audio_transcription": null,
+                  "media_processing": null,
+                  "speech_metadata": null
+                }
+              ],
+              "role": "model"
+            },
+            "intermediate_data": {
+              "tool_uses": [
+                {
+                  "id": null,
+                  "args": {
+                    "topic": "data_retention"
+                  },
+                  "name": "lookup_company_policy",
+                  "partial_args": null,
+                  "will_continue": null
+                },
+                {
+                  "id": null,
+                  "args": {
+                    "customer_name": "Alex",
+                    "key_intent": "Buy a boat",
+                    "amount_mentioned": "$50,000"
+                  },
+                  "name": "save_summary_to_session",
+                  "partial_args": null,
+                  "will_continue": null
+                }
+              ],
+              "tool_responses": [],
+              "intermediate_responses": []
+            },
+            "creation_timestamp": 0.0,
+            "rubrics": null,
+            "app_details": null
+          },
+          "eval_metric_results": [
+            {
+              "metric_name": "tool_trajectory_avg_score",
+              "threshold": 1.0,
+              "criterion": {
+                "threshold": 1.0
+              },
+              "custom_function_path": null,
+              "score": 0.0,
+              "eval_status": 2,
+              "details": {
+                "rubric_scores": null
+              }
+            },
+            {
+              "metric_name": "response_match_score",
+              "threshold": 0.8,
+              "criterion": {
+                "threshold": 0.8
+              },
+              "custom_function_path": null,
+              "score": 0.14857142857142855,
+              "eval_status": 2,
+              "details": {
+                "rubric_scores": null
+              }
+            }
+          ]
+        }
+      ],
+      "session_id": "___eval___session___fed79470-22d8-4818-b48d-a624c2e8f9da",
+      "session_details": null,
+      "user_id": "test_user_id"
+    }
+  ],
+  "creation_timestamp": 1795406018.7828574
+}

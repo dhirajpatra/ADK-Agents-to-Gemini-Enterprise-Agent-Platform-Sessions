@@ -1,4 +1,5 @@
 import os
+from .model_config import get_agent_model
 from google.adk.agents import Agent
 from google.adk.tools import ToolContext
 
@@ -41,10 +42,9 @@ def save_summary_to_session(customer_name: str, key_intent: str, amount_mentione
     tool_context.state["summarized_transcripts"] = history
     return {"saved": True, "total_transcripts_in_session": len(history)}
 
-
 root_agent = Agent(
     name="grounded_transcript_summarizer",
-    model=os.getenv("MODEL", "gemini-2.5-flash"),
+    model=get_agent_model(),
     description="Summarizes chat transcripts grounded against company policies and retains multi-turn session state.",
     instruction=(
         "You are an enterprise transcript summarization assistant. "
