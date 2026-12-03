@@ -63,21 +63,11 @@ For the service agent, the screenshots show:
 - `Vertex AI Reasoning Engine Service Agent`
 - `Agent Platform User`
 
-![IAM project permissions](docs/Screenshot%20From%202026-11-21%2009-21-10.png)
-
 Open the IAM **Grant access** dialog and assign the required roles to the service principal.
-
-![Viewing project principals](docs/Screenshot%20From%202026-11-21%2009-21-27.png)
 
 The Agent Platform roles can be assigned from the principal editor.
 
-![Selecting Agent Platform roles](docs/Screenshot%20From%202026-11-21%2009-22-21.png)
-
-![Assigning Reasoning Engine and Agent Platform roles](docs/Screenshot%20From%202026-11-21%2009-22-30.png)
-
 Confirm that the principal is assigned the expected roles before continuing.
-
-![Confirmed Agent Platform service roles](docs/Screenshot%20From%202026-11-21%2009-22-41.png)
 
 > Available role names can vary by project and Google Cloud release. In Cloud IAM, search for `Agent Platform`, `Vertex AI`, or `Reasoning Engine` rather than copying a project-specific role name.
 
@@ -157,11 +147,7 @@ adk deploy agent_engine gcp_transcript_summarization_agent \
 
 The deployment process uploads the agent source, resolves dependencies, initializes Vertex AI, and returns an Agent Engine resource ID.
 
-![Deployment completed in Cloud Shell](docs/Screenshot%20From%202026-11-21%2009-25-54.png)
-
 The terminal output confirms that dependencies resolved and the agent was created on Agent Engine.
-
-![Agent deployment terminal output](docs/Screenshot%20From%202026-11-21%2009-26-47.png)
 
 After deployment, confirm the result:
 
@@ -179,19 +165,11 @@ In Google Cloud console, open:
 
 Gemini Platform can use Application Default Credentials for local development. If prompted, choose **Application Default Credentials** and complete setup.
 
-![Gemini Platform authentication options](docs/Screenshot%20From%202026-11-21%2009-26-57.png)
-
 The Platform build menu and authentication panel guide you through setup, model calls, and environment configuration.
-
-![Gemini Platform build and authentication setup](docs/Screenshot%20From%202026-11-21%2009-27-05.png)
 
 The deployment page shows the agent name, resource identity, framework, region, and telemetry status.
 
-![Transcript Summarizer deployment](docs/Screenshot%20From%202026-11-21%2009-27-18.png)
-
 The dashboard is the starting point for checking sessions, usage, traces, logs, security, and evaluation data.
-
-![Agent dashboard and telemetry](docs/Screenshot%20From%202026-11-21%2009-29-31.png)
 
 ## 8. Query the deployed agent
 
@@ -208,8 +186,6 @@ The script prints streamed events and the remote summary:
 ```
 
 The Cloud Shell result should resemble the following:
-
-![Remote agent response](docs/Screenshot%20From%202026-11-21%2009-25-54.png)
 
 To call an agent interactively, edit the `transcript_to_summarize` variable in `query_agent_engine.py`.
 
@@ -242,11 +218,7 @@ Gemini Platform includes predefined metrics for agent evaluation:
 
 Open **Gemini Platform > Agents > Evaluation** to create an evaluation or inspect traces.
 
-![Evaluation metrics](docs/Screenshot%20From%202026-11-21%2009-28-18.png)
-
 When creating an experiment, select the deployed agent and choose traces or sessions as the input.
-
-![Experiment input and storage configuration](docs/Screenshot%20From%202026-11-21%2009-28-37.png)
 
 ## Troubleshooting
 
