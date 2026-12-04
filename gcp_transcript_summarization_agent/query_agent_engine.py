@@ -10,7 +10,7 @@ from vertexai import agent_engines
 # Load environment variables and initialize Vertex AI
 load_dotenv()
 project_id = os.environ["GOOGLE_CLOUD_PROJECT"]
-location = "us-central1"
+location = os.environ.get("GOOGLE_CLOUD_LOCATION", "us-central1")
 app_name = os.environ.get("APP_NAME", "Transcript Summarizer")
 bucket_name = f"gs://{project_id}-bucket"
 
@@ -29,7 +29,13 @@ vertexai.init(
 
 # Filter agent engines by the app name in .env
 ae_apps = agent_engines.list(filter=f'display_name="{app_name}"')
-remote_app = next(ae_apps)
+remote_app = next(ae_apps, None)
+if remote_app is None:
+    raise RuntimeError(
+        f'No Agent Engine deployment found with display_name="{app_name}" '
+        f'in project="{project_id}", location="{location}". '
+        "Deploy the agent or run `python agent_engine_utils.py list` to verify APP_NAME."
+    )
 
 logging.info(f"Using remote app: {remote_app.display_name}")
 
