@@ -1,0 +1,7 @@
+Summarize this transcript:
+
+[09:00] Priya (Product Lead): Thanks everyone for joining. Let's review the Q4 cloud migration status for the payments gateway.
+[09:02] Arjun (Infra Architect): We finished migrating 80% of read-only traffic to GKE in us-central1. Latency dropped from 140ms to 62ms, and zero customer errors were logged over the past 72 hours.
+[09:05] Meera (Security): Before we cut over the remaining 20% write traffic, we need VPC Service Controls and CMEK enabled on the session store. Legal also reminded us that EU customer data must stay in europe-west1.
+[09:08] Priya (Product Lead): Good catch. Arjun, can you spin up the europe-west1 cluster by next Wednesday, December 10? Meera, please share the VPC-SC perimeter policy by Friday so we can run load tests on Thursday.
+[09:10] Arjun (Infra Architect): Confirmed. I'll open the Terraform PR today and tag Meera for security review.

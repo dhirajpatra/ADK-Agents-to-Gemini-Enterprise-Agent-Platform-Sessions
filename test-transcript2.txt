@@ -1,0 +1,8 @@
+Summarize this customer support call:
+
+Agent: Thank you for calling CloudScale Support, my name is Rohan. How can I help you today?
+Customer (Anita): Hi Rohan, our production Vertex AI batch job failed overnight with a quota exceeded error on gemini-3.5-flash-lite, even though our dashboard shows we only used 40% of our regional quota.
+Agent: Let me check your project logs. I see your requests were routed to the global endpoint instead of us-central1, and your global burst limit is currently set to 60 requests per minute.
+Customer (Anita): That makes sense—we updated our config yesterday. Can you raise the global quota to 300 RPM, or should we pin traffic back to us-central1?
+Agent: I've submitted an immediate quota increase to 300 RPM on the global endpoint, which takes about 15 minutes to propagate. In the meantime, pinning your fallback retry loop to us-central1 will keep your morning batch running without interruption.
+Customer (Anita): Perfect, I'll update the retry config now and verify in 20 minutes. Thanks for the quick help!
